@@ -35,6 +35,9 @@ const server = http.createServer((req, res)=>{
                  filePath = 'about.html';
                  logMessage = "You visit my about Page\n";
              } 
-             
+             else if (req.url === '/contact') {
+                 filePath = 'contact.html';
+                 logMessage = "You visit my contact Page\n";
+             }
     
 });
