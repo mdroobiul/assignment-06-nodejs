@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Other</title>
+</head>
+<body style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #fff5f5; color: #333; text-align: center;">
+    
+    <h1 style="font-size: 4rem; color: #dc3545; margin: 0 0 10px 0; font-weight: 800;">404</h1>
+    <h2 style="font-size: 1.8rem; margin-bottom: 10px; color: #444;">Page Not Found</h2>
+    <p style="font-size: 1.1rem; color: #777; max-width: 400px; margin-bottom: 30px;">The page you are looking for does not exist.</p>
+    <a href="/" style="display: inline-block; padding: 12px 30px; background-color: #dc3545; color: white; text-decoration: none; border-radius: 25px; font-weight: bold; box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);">
+        Go Back Home
+    </a>
+
+    <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #ccc; width: 80%;">
+
+
+<div style="max-width: 600px; width: 90%; margin: 20px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: left;">
+    
+    <h3 style="margin-top: 0; color: #333; font-family: sans-serif; display: flex; align-items: center; gap: 8px;">
+
+        <span style="height: 10px; width: 10px; background-color: #dc3545; border-radius: 50%; display: inline-block;"></span>
+        Live Server Logs
+    </h3>
+    
+    <div id="live-logs-container" style="background: rgb(5, 4, 4); color: white; font-family: 'Courier New', Courier, monospace; padding: 15px; border-radius: 8px; height: 200px; overflow-y: auto; font-size: 0.95rem; white-space: pre-line; line-height: 1.5;">
+        Loading live logs...
+    </div>
+</div>
+
+</body>
+
+<script>
+    const logContainer = document.getElementById('live-logs-container');
+
+    function fetchLogs() {
+        fetch('/api/logs')
+            .then(response => response.text())
+            .then(data => {
+                // সার্ভার থেকে পাওয়া টেক্সট ডিভ এর মধ্যে পুশ করা হচ্ছে
+                logContainer.innerText = data;
+                
+                // নতুন লগ আসলে অটোমেটিক স্ক্রোল হয়ে একদম নিচে চলে যাবে
+                logContainer.scrollTop = logContainer.scrollHeight;
+            })
+            .catch(err => {
+                logContainer.innerText = "Error loading logs...";
+                console.error(err);
+            });
+    }
+
+    // পেজ লোড হওয়ার সাথে সাথে একবার রান হবে
+    fetchLogs();
+
+    // প্রতি ২ সেকেন্ড (২০০০ মিলিসেকেন্ড) পর পর স্বয়ংক্রিয়ভাবে ডাটা আপডেট হবে
+    setInterval(fetchLogs, 2000);
+</script>
+
+</html>

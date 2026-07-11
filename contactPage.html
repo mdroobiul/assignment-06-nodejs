@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Page</title>
+</head>
+    <body style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; text-align: center;">
+        <h1 style="font-size: 2.5rem; color: #0c0e0d; margin-bottom: 10px;"> Contact Page</h1>
+        <p style="font-size: 1.1rem; color: #666; max-width: 500px; margin-bottom: 25px;"> Feel free to reach out to us via email or phone anytime.</p>
+
+        <nav style="background: white; padding: 15px 25px; border-radius: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 15px;">
+            <a href="/" style="text-decoration: none; color: #555; font-weight: bold;"> Home </a>
+             <a href="/about" style="text-decoration: none; color: #555; font-weight: bold;">About</a> | 
+             <a href="/contact" style="text-decoration: none; color: #1f4318; font-weight: bold;">Contact</a> |
+             <a href="/trigger-404-error" style="text-decoration: none; color: white; background-color: #dc3545; padding: 6px 12px; border-radius: 15px; font-size: 0.9rem; font-weight: bold;">Other</a>
+        </nav>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #ccc; width: 80%;">
+
+        <div style="max-width: 600px; width: 90%; margin: 20px auto; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: left;">
+    
+    <h3 style="margin-top: 0; color: #333; font-family: sans-serif; display: flex; align-items: center; gap: 8px;">
+        <span style="height: 10px; width: 10px; background-color: #dc3545; border-radius: 50%; display: inline-block;"></span>
+        Live Server Logs
+    </h3>
+    
+    <div id="live-logs-container" style="background: rgb(5, 4, 4); color: white; font-family: 'Courier New', Courier, monospace; padding: 15px; border-radius: 8px; height: 200px; overflow-y: auto; font-size: 0.95rem; white-space: pre-line; line-height: 1.5;">
+        Loading live logs...
+    </div>
+</div>
+
+</script>
+    </body>
+    <script>
+        const logContainerr = document.getElementById('live-logs-container');
+        function fetchLogs() {
+            fetch('/api/logs')
+            .then(Response => Response.text())
+            .then(data=>{
+                logContainerr.innerText = data ;
+
+                logContainerr.scrollTop = logContainerr.scrollTop;
+            })
+            .catch(err =>{
+                logContainerr.innerText = "Error loading logs....."
+                console.error(err);
+            });
+        }
+
+        fetchLogs();
+
+        setInterval(fetchLogs, 2000);
+
+    </script>
+</html>
