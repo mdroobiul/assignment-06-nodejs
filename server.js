@@ -25,4 +25,16 @@ const server = http.createServer((req, res)=>{
         return;
     }
 
-})
+        let logFilePath = '';
+        let statusCode = 200;
+        let logMessage = '';
+             if (req.url === '/') {
+                 filePath = 'home.html';
+                 logMessage = "You visit my home Page\n";
+             } else if (req.url === '/about') {
+                 filePath = 'about.html';
+                 logMessage = "You visit my about Page\n";
+             } 
+             
+    
+});
